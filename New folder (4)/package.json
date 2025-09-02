@@ -1,0 +1,43 @@
+{
+  "name": "fossee-workshop-booking",
+  "version": "1.0.0",
+  "description": "A modern, responsive workshop booking website for FOSSEE with improved UI/UX",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "python -m http.server 8000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "fossee",
+    "workshop",
+    "booking",
+    "responsive",
+    "ui-ux",
+    "bootstrap",
+    "javascript",
+    "css",
+    "html"
+  ],
+  "author": "FOSSEE Workshop Booking Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FOSSEE/workshop_booking"
+  },
+  "bugs": {
+    "url": "https://github.com/FOSSEE/workshop_booking/issues"
+  },
+  "homepage": "https://fossee.in",
+  "devDependencies": {},
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

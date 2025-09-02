@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOSSEE Workshop Booking - Before & After Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .demo-section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .demo-section:last-child {
+            border-bottom: none;
+        }
+        
+        .comparison-card {
+            border: 2px solid #dee2e6;
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+        }
+        
+        .comparison-card.before {
+            border-color: #dc3545;
+        }
+        
+        .comparison-card.after {
+            border-color: #198754;
+        }
+        
+        .card-header {
+            padding: 1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .card-header.before {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .card-header.after {
+            background-color: #d1edff;
+            color: #0c5460;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li i {
+            width: 20px;
+            margin-right: 0.5rem;
+        }
+        
+        .feature-list li i.fa-check {
+            color: #198754;
+        }
+        
+        .feature-list li i.fa-times {
+            color: #dc3545;
+        }
+        
+        .feature-list li i.fa-plus {
+            color: #0d6efd;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .mobile-preview {
+            background: #f8f9fa;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .mobile-frame {
+            width: 300px;
+            height: 600px;
+            background: white;
+            border: 8px solid #333;
+            border-radius: 20px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mobile-content {
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .mobile-nav {
+            background: #0d6efd;
+            color: white;
+            padding: 0.5rem;
+            margin: -1rem -1rem 1rem -1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .mobile-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-card h6 {
+            color: #0d6efd;
+            margin-bottom: 0.5rem;
+        }
+        
+        .mobile-card .badge {
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-graduation-cap me-2"></i> FOSSEE Workshop Booking Demo
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comparison">Comparison</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mobile">Mobile Demo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding-top: 100px;">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        Workshop Booking UI/UX Transformation
+                    </h1>
+                    <p class="lead text-white-50 mb-4">
+                        From basic functionality to modern, mobile-first design. See how we transformed the FOSSEE workshop booking experience.
+                    </p>
+                    <a href="#comparison" class="btn btn-light btn-lg px-4 me-3">
+                        <i class="fas fa-eye me-2"></i>View Comparison
+                    </a>
+                    <a href="index.html" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-rocket me-2"></i>Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="demo-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Project Overview</h2>
+                    <p class="lead text-muted">Transforming a basic workshop booking system into a modern, user-friendly experience</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Workshop Categories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Mobile Responsive</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Device Breakpoints</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">UI Components</div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <h4 class="text-primary mb-3">What We Improved</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="fas fa-mobile-alt text-primary me-2"></i> Mobile-first responsive design
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-palette text-primary me-2"></i> Modern visual design and animations
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-search text-primary me-2"></i> Advanced search and filtering
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-universal-access text-primary me-2"></i> Enhanced accessibility features
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-tachometer-alt text-primary me-2"></i> Performance optimizations
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <h4 class="text-primary mb-3">Technical Improvements</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="fas fa-code text-primary me-2"></i> Semantic HTML5 structure
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-paint-brush text-primary me-2"></i> CSS3 with custom properties
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-cogs text-primary me-2"></i> Modern JavaScript (ES6+)
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-box text-primary me-2"></i> Bootstrap 5 framework
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-icons text-primary me-2"></i> Font Awesome icons
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="demo-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Before vs After</h2>
+                    <p class="lead text-muted">See the dramatic improvements in design and functionality</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="comparison-card before">
+                        <div class="card-header before">
+                            <i class="fas fa-exclamation-triangle me-2"></i> Before: Basic Design
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-times"></i> Minimal styling and layout</li>
+                                <li><i class="fas fa-times"></i> No mobile optimization</li>
+                                <li><i class="fas fa-times"></i> Basic form functionality</li>
+                                <li><i class="fas fa-times"></i> Limited user feedback</li>
+                                <li><i class="fas fa-times"></i> No search or filtering</li>
+                                <li><i class="fas fa-times"></i> Poor accessibility</li>
+                                <li><i class="fas fa-times"></i> No animations or interactions</li>
+                                <li><i class="fas fa-times"></i> Basic color scheme</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="comparison-card after">
+                        <div class="card-header after">
+                            <i class="fas fa-star me-2"></i> After: Enhanced Design
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Modern, professional styling</li>
+                                <li><i class="fas fa-check"></i> Mobile-first responsive design</li>
+                                <li><i class="fas fa-check"></i> Interactive forms with validation</li>
+                                <li><i class="fas fa-check"></i> Rich user feedback and notifications</li>
+                                <li><i class="fas fa-check"></i> Advanced search and category filtering</li>
+                                <li><i class="fas fa-check"></i> WCAG compliant accessibility</li>
+                                <li><i class="fas fa-check"></i> Smooth animations and micro-interactions</li>
+                                <li><i class="fas fa-check"></i> Beautiful gradients and visual hierarchy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="demo-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Key Features</h2>
+                    <p class="lead text-muted">Discover what makes this design exceptional</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Mobile-First Design</h5>
+                            <p class="card-text">
+                                Optimized for mobile devices with touch-friendly interfaces, responsive layouts, and fast loading times.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-search fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Smart Search & Filter</h5>
+                            <p class="card-text">
+                                Find workshops quickly with real-time search, category filtering, and instructor-based sorting.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-universal-access fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Accessibility First</h5>
+                            <p class="card-text">
+                                WCAG compliant with keyboard navigation, screen reader support, and high contrast modes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-palette fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Modern Visual Design</h5>
+                            <p class="card-text">
+                                Beautiful gradients, smooth animations, and consistent visual hierarchy throughout.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-tachometer-alt fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Performance Optimized</h5>
+                            <p class="card-text">
+                                Fast loading with optimized CSS, efficient JavaScript, and minimal dependencies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-users fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">User Experience</h5>
+                            <p class="card-text">
+                                Intuitive navigation, clear call-to-actions, and immediate feedback for all interactions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Demo Section -->
+    <section id="mobile" class="demo-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Mobile Experience</h2>
+                    <p class="lead text-muted">See how the design adapts to mobile devices</p>
+                </div>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="mobile-preview">
+                        <div class="mobile-frame">
+                            <div class="mobile-nav">
+                                <i class="fas fa-graduation-cap me-2"></i> FOSSEE Workshops
+                            </div>
+                            <div class="mobile-content">
+                                <div class="mobile-card">
+                                    <h6>Python Programming</h6>
+                                    <small class="text-muted">Feb 15, 2025 • 4 hours</small>
+                                    <div class="mt-2">
+                                        <span class="badge bg-success">Available</span>
+                                        <span class="badge bg-secondary">Beginner</span>
+                                    </div>
+                                </div>
+                                <div class="mobile-card">
+                                    <h6>Web Development</h6>
+                                    <small class="text-muted">Feb 20, 2025 • 4 hours</small>
+                                    <div class="mt-2">
+                                        <span class="badge bg-warning">Limited</span>
+                                        <span class="badge bg-secondary">Intermediate</span>
+                                    </div>
+                                </div>
+                                <div class="mobile-card">
+                                    <h6>Data Science</h6>
+                                    <small class="text-muted">Feb 25, 2025 • 8 hours</small>
+                                    <div class="mt-2">
+                                        <span class="badge bg-danger">Full</span>
+                                        <span class="badge bg-secondary">Intermediate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h4 class="text-primary mb-4">Mobile-First Features</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Touch-Friendly Interface:</strong> Optimized button sizes and spacing for mobile devices
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Responsive Navigation:</strong> Collapsible hamburger menu for mobile screens
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Optimized Forms:</strong> Mobile keyboard-friendly input fields and validation
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Fast Loading:</strong> Optimized assets for mobile network conditions
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Gesture Support:</strong> Swipe-friendly card layouts and interactions
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Progressive Web App:</strong> Installable on mobile home screens
+                        </li>
+                    </ul>
+
+                    <div class="mt-4">
+                        <a href="index.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-mobile-alt me-2"></i>Try Mobile Experience
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 FOSSEE Workshop Booking Demo. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation classes on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stat-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
